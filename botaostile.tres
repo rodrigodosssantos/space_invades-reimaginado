@@ -1,0 +1,24 @@
+[gd_resource type="Theme" format=3 uid="uid://vslb7kgj353j"]
+
+[ext_resource type="FontFile" uid="uid://do2cd22w1ycx6" path="res://sprites/fonte/daydream_3/Daydream DEMO.otf" id="1_8qbqq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0hkj7"]
+bg_color = Color(0, 0.28235295, 0.44705883, 1)
+shadow_color = Color(1, 1, 1, 0.6)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8qbqq"]
+bg_color = Color(0, 0.28235295, 0.44705883, 1)
+skew = Vector2(0.3, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7u6e4"]
+bg_color = Color(1, 1, 1, 1)
+
+[resource]
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(0, 0.28235295, 0.44705883, 1)
+Button/fonts/font = ExtResource("1_8qbqq")
+Button/styles/focus = null
+Button/styles/hover = SubResource("StyleBoxFlat_0hkj7")
+Button/styles/normal = SubResource("StyleBoxFlat_8qbqq")
+Button/styles/pressed = SubResource("StyleBoxFlat_7u6e4")

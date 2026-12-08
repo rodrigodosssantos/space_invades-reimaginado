@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://b0oe3lr4kcgdk"]
+
+[ext_resource type="Script" uid="uid://c4ynbunbjuhgy" path="res://base_inimiga.gd" id="1_2lgpb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qylq3"]
+size = Vector2(485, 21)
+
+[node name="BaseInimiga" type="Area2D" unique_id=653722982]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_2lgpb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1813403755]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_qylq3")
+debug_color = Color(0.9633078, 5.7756904e-07, 0.50231653, 0.41960785)
+
+[node name="Timer" type="Timer" parent="." unique_id=1650024793]
+wait_time = 5.4830000000000005
+autostart = true
+
+[node name="ponto1" type="Node2D" parent="." unique_id=555055749]
+position = Vector2(-225, 0)
+
+[node name="ponto2" type="Node2D" parent="." unique_id=498868848]
+position = Vector2(-178, -1)
+
+[node name="ponto3" type="Node2D" parent="." unique_id=220315863]
+position = Vector2(-130, 0)
+
+[node name="ponto4" type="Node2D" parent="." unique_id=1910327248]
+position = Vector2(-81, 0)
+
+[node name="ponto5" type="Node2D" parent="." unique_id=1056736901]
+position = Vector2(-27, 0)
+
+[node name="ponto6" type="Node2D" parent="." unique_id=791851227]
+position = Vector2(44, -2)
+
+[node name="ponto7" type="Node2D" parent="." unique_id=217658839]
+position = Vector2(93, 2)
+
+[node name="ponto8" type="Node2D" parent="." unique_id=406764144]
+position = Vector2(139, 0)
+
+[node name="ponto9" type="Node2D" parent="." unique_id=1672687843]
+position = Vector2(186, -1)
+
+[node name="ponto10" type="Node2D" parent="." unique_id=400973011]
+position = Vector2(229, -1)
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

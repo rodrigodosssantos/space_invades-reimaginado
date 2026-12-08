@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://cc5qe1epkwp31"]
+
+[ext_resource type="Script" uid="uid://c618man8phsxd" path="res://entities/lips.gd" id="1_nhswm"]
+[ext_resource type="Texture2D" uid="uid://cs2n1ftrbhrh" path="res://sprites/Enemies/Lips (16 x 16).png" id="1_urwac"]
+[ext_resource type="Texture2D" uid="uid://c6y36srpmpqj5" path="res://sprites/Effects/Explosion (16 x 16).png" id="3_8208t"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qylq3"]
+radius = 6.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vk4we"]
+atlas = ExtResource("1_urwac")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nhswm"]
+atlas = ExtResource("1_urwac")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8208t"]
+atlas = ExtResource("1_urwac")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_460nq"]
+atlas = ExtResource("1_urwac")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dhs37"]
+atlas = ExtResource("1_urwac")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nqkdu"]
+atlas = ExtResource("3_8208t")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_41g45"]
+atlas = ExtResource("3_8208t")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lgc3g"]
+atlas = ExtResource("3_8208t")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u0agm"]
+atlas = ExtResource("3_8208t")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dddn3"]
+atlas = ExtResource("3_8208t")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wc1pw"]
+atlas = ExtResource("3_8208t")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qylq3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vk4we")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nhswm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8208t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_460nq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dhs37")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nqkdu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_41g45")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lgc3g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u0agm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dddn3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wc1pw")
+}],
+"loop": 0,
+"name": &"explosao",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qylq3"]
+radius = 7.0
+height = 14.0
+
+[node name="Lips" type="CharacterBody2D" unique_id=2130518867]
+light_mask = 2
+visibility_layer = 5
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_nhswm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1250018218]
+shape = SubResource("CircleShape2D_qylq3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=163143452]
+sprite_frames = SubResource("SpriteFrames_qylq3")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1629501135]
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1179380287]
+shape = SubResource("CapsuleShape2D_qylq3")
+
+[node name="Timer" type="Timer" parent="." unique_id=136832594]
+wait_time = 3.832
+autostart = true
+
+[node name="tempoVida" type="Timer" parent="." unique_id=1441812966]
+wait_time = 22.98
+autostart = true
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="timeout" from="tempoVida" to="." method="_on_tempo_vida_timeout"]

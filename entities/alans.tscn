@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://c4tfbhlcbgi8i"]
+
+[ext_resource type="Script" uid="uid://bhbmnfwcatchw" path="res://entities/alans.gd" id="1_0hure"]
+[ext_resource type="Texture2D" uid="uid://f54fx3eec83c" path="res://sprites/Enemies/Alan (16 x 16).png" id="1_3ufl3"]
+[ext_resource type="Texture2D" uid="uid://c6y36srpmpqj5" path="res://sprites/Effects/Explosion (16 x 16).png" id="3_yhbnk"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dvu6f"]
+radius = 6.0
+height = 12.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0hure"]
+atlas = ExtResource("1_3ufl3")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yhbnk"]
+atlas = ExtResource("1_3ufl3")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6pxvr"]
+atlas = ExtResource("1_3ufl3")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_amala"]
+atlas = ExtResource("1_3ufl3")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_brbii"]
+atlas = ExtResource("1_3ufl3")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ji4iq"]
+atlas = ExtResource("1_3ufl3")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nqkdu"]
+atlas = ExtResource("3_yhbnk")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_41g45"]
+atlas = ExtResource("3_yhbnk")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lgc3g"]
+atlas = ExtResource("3_yhbnk")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u0agm"]
+atlas = ExtResource("3_yhbnk")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dddn3"]
+atlas = ExtResource("3_yhbnk")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wc1pw"]
+atlas = ExtResource("3_yhbnk")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qylq3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0hure")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yhbnk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6pxvr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_amala")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_brbii")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ji4iq")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nqkdu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_41g45")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lgc3g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u0agm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dddn3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wc1pw")
+}],
+"loop": 0,
+"name": &"explosao",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qylq3"]
+size = Vector2(14, 14)
+
+[node name="Alans" type="CharacterBody2D" unique_id=1971749799]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_0hure")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1802936609]
+light_mask = 0
+visibility_layer = 0
+shape = SubResource("CapsuleShape2D_dvu6f")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1571803718]
+sprite_frames = SubResource("SpriteFrames_qylq3")
+autoplay = "default"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1350911623]
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1406749726]
+shape = SubResource("RectangleShape2D_qylq3")
+
+[node name="Timer" type="Timer" parent="." unique_id=1483562597]
+wait_time = 3.832
+autostart = true
+
+[node name="tempoVida" type="Timer" parent="." unique_id=325003673]
+wait_time = 22.98
+autostart = true
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="tempoVida" to="." method="_on_tempo_vida_timeout"]

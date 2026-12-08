@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://byo4y6f0iumm2"]
+
+[ext_resource type="Script" uid="uid://dx1hq6mdticx7" path="res://scane/game_over.gd" id="1_ky5ya"]
+[ext_resource type="Texture2D" uid="uid://csovwtkt6ft1t" path="res://sprites/Space_BG (2 frames) (64 x 64).png" id="1_q1ouv"]
+[ext_resource type="Theme" uid="uid://vslb7kgj353j" path="res://botaostile.tres" id="2_ky5ya"]
+[ext_resource type="FontFile" uid="uid://do2cd22w1ycx6" path="res://sprites/fonte/daydream_3/Daydream DEMO.otf" id="3_8o6tq"]
+
+[sub_resource type="Animation" id="Animation_ky5ya"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer2:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MarginContainer:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(106, 113)]
+}
+
+[sub_resource type="Animation" id="Animation_8o6tq"]
+resource_name = "final"
+length = 1.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer2:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MarginContainer:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1, 1.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(500, 156), Vector2(104, 156)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5v4ws"]
+_data = {
+&"RESET": SubResource("Animation_ky5ya"),
+&"final": SubResource("Animation_8o6tq")
+}
+
+[node name="GameOver" type="Control" unique_id=1201744563]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ky5ya")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2125992867]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_q1ouv")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=529289361]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -134.0
+offset_top = -13.5
+offset_right = 134.50006
+offset_bottom = 12.500015
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="MarginContainer" unique_id=1307682655]
+layout_mode = 2
+size_flags_vertical = 8
+theme = ExtResource("2_ky5ya")
+text = "Tenta de novo"
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=1337742103]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -153.0
+offset_top = -34.0
+offset_right = 153.0
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="MarginContainer2" unique_id=937745338]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7411765, 0, 0.078431375, 1)
+theme_override_fonts/font = ExtResource("3_8o6tq")
+theme_override_font_sizes/font_size = 34
+text = "gameover"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1567785761]
+libraries/ = SubResource("AnimationLibrary_5v4ws")
+autoplay = &"final"
+
+[connection signal="pressed" from="MarginContainer/Button" to="." method="_on_button_pressed"]

@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://dmbwx66p71c1k"]
+
+[ext_resource type="Script" uid="uid://b4r3p3pylg0tf" path="res://scane/game.gd" id="1_e25th"]
+[ext_resource type="PackedScene" uid="uid://b6p8t3o2q0u0d" path="res://entities/Player.tscn" id="1_fyfjd"]
+[ext_resource type="Texture2D" uid="uid://csovwtkt6ft1t" path="res://sprites/Space_BG (2 frames) (64 x 64).png" id="4_6o0en"]
+[ext_resource type="Script" uid="uid://ccwhfrscpb56d" path="res://scane/control.gd" id="5_e25th"]
+[ext_resource type="PackedScene" uid="uid://b0oe3lr4kcgdk" path="res://base_inimiga.tscn" id="7_uxw0y"]
+[ext_resource type="FontFile" uid="uid://do2cd22w1ycx6" path="res://sprites/fonte/daydream_3/Daydream DEMO.otf" id="8_np4sg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4fs0b"]
+size = Vector2(25, 846)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7u6e4"]
+size = Vector2(502.5, 23.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0hkj7"]
+size = Vector2(24, 841)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_71sdq"]
+size = Vector2(504, 20)
+
+[node name="Game" type="Node2D" unique_id=1011428804]
+script = ExtResource("1_e25th")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=161713608]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=542376499]
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer" unique_id=1574097918]
+scale = Vector2(3.8671875, 3.9531248)
+texture = ExtResource("4_6o0en")
+centered = false
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=561957379]
+position = Vector2(2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=614320658]
+position = Vector2(504.5, -150)
+shape = SubResource("RectangleShape2D_4fs0b")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=411051297]
+position = Vector2(250, 263)
+shape = SubResource("RectangleShape2D_7u6e4")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=720976015]
+position = Vector2(-13, -159.5)
+shape = SubResource("RectangleShape2D_0hkj7")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=73263979]
+position = Vector2(244, -13)
+shape = SubResource("RectangleShape2D_71sdq")
+
+[node name="BaseInimiga" parent="." unique_id=653722982 instance=ExtResource("7_uxw0y")]
+position = Vector2(250, -16)
+
+[node name="Player" parent="." unique_id=1333403502 instance=ExtResource("1_fyfjd")]
+position = Vector2(234, 227)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1152027877]
+
+[node name="Control" type="Control" parent="HUD" unique_id=240732670]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -480.0
+offset_bottom = -253.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_e25th")
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/Control" unique_id=1758385326]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 9
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/Control/MarginContainer" unique_id=495552160]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HUD/Control/MarginContainer/HBoxContainer" unique_id=2074806903]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("8_np4sg")
+theme_override_font_sizes/font_size = 10
+text = "Score:"
+
+[node name="Label2" type="Label" parent="HUD/Control/MarginContainer/HBoxContainer" unique_id=96765363]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_np4sg")
+theme_override_font_sizes/font_size = 10
+text = "0000"

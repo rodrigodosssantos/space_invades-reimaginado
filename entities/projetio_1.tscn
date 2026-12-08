@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://41i6ttl1cial"]
+
+[ext_resource type="Script" uid="uid://buxujlxlte04f" path="res://projetio_1.gd" id="1_qrxsg"]
+[ext_resource type="Texture2D" uid="uid://dlkpoadkjfekh" path="res://sprites/Projectiles/Enemy_projectile (16 x 16).png" id="2_pq0rn"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qylq3"]
+radius = 4.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2i82s"]
+atlas = ExtResource("2_pq0rn")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yidse"]
+atlas = ExtResource("2_pq0rn")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_va4qw"]
+atlas = ExtResource("2_pq0rn")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_owvgp"]
+atlas = ExtResource("2_pq0rn")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qylq3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2i82s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yidse")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_va4qw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owvgp")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="projetio1" type="Area2D" unique_id=1514334326]
+light_mask = 4
+visibility_layer = 3
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_qrxsg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1256836829]
+shape = SubResource("CircleShape2D_qylq3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1659505288]
+scale = Vector2(1.65625, 1.6875)
+sprite_frames = SubResource("SpriteFrames_qylq3")
+autoplay = "default"
+frame_progress = 0.64943385
+
+[node name="Timer" type="Timer" parent="." unique_id=778471284]
+wait_time = 5.4830000000000005
+one_shot = true
+autostart = true
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

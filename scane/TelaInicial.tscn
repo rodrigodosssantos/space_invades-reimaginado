@@ -1,0 +1,239 @@
+[gd_scene format=3 uid="uid://d1bntqn6kn7wj"]
+
+[ext_resource type="Texture2D" uid="uid://csovwtkt6ft1t" path="res://sprites/Space_BG (2 frames) (64 x 64).png" id="1_najwk"]
+[ext_resource type="Script" uid="uid://40lgij6bho86" path="res://scane/tela_inicial.gd" id="1_rm3ws"]
+[ext_resource type="Texture2D" uid="uid://clbdjx0pqlsg4" path="res://sprites/Projectiles/Player_beam (16 x 16).png" id="2_h0v5w"]
+[ext_resource type="Theme" uid="uid://vslb7kgj353j" path="res://botaostile.tres" id="3_h0v5w"]
+[ext_resource type="Texture2D" uid="uid://cphxllsbxi5sl" path="res://sprites/Player_ship (16 x 16).png" id="3_rm3ws"]
+[ext_resource type="FontFile" uid="uid://do2cd22w1ycx6" path="res://sprites/fonte/daydream_3/Daydream DEMO.otf" id="5_smbnr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7u6e4"]
+bg_color = Color(0.7411765, 0, 0.078431375, 1)
+skew = Vector2(0.3, 0)
+shadow_color = Color(1, 1, 1, 0.6)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4fs0b"]
+bg_color = Color(0.7411765, 0, 0.078431375, 1)
+skew = Vector2(0.3, 0)
+border_width_left = 40
+border_width_right = 40
+border_color = Color(0.7411765, 0, 0.078431375, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0hkj7"]
+bg_color = Color(1, 1, 1, 1)
+skew = Vector2(0.3, 0)
+
+[sub_resource type="Theme" id="Theme_7aafw"]
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(0.7411765, 0, 0.078431375, 1)
+Button/fonts/font = ExtResource("5_smbnr")
+Button/styles/hover = SubResource("StyleBoxFlat_7u6e4")
+Button/styles/normal = SubResource("StyleBoxFlat_4fs0b")
+Button/styles/pressed = SubResource("StyleBoxFlat_0hkj7")
+
+[sub_resource type="Animation" id="Animation_h0v5w"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MarginContainer2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(164, 29)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MarginContainer3:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(194, 123)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("MarginContainer:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(110.625, 1.5)]
+}
+
+[sub_resource type="Animation" id="Animation_rm3ws"]
+resource_name = "anim"
+length = 9.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MarginContainer2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(3, 3.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(164, 300), Vector2(164, 29)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MarginContainer3:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(2.998508, 3.8666666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(194, 400), Vector2(194, 123)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("MarginContainer:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(3.8666666, 4.3333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(500, 1.5), Vector2(110.625, 1.5)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_smbnr"]
+_data = {
+&"RESET": SubResource("Animation_h0v5w"),
+&"anim": SubResource("Animation_rm3ws")
+}
+
+[node name="Control" type="Control" unique_id=931690560]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rm3ws")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1818863397]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_najwk")
+expand_mode = 2
+
+[node name="MarginContainer3" type="MarginContainer" parent="." unique_id=231850150]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.0
+offset_top = -3.5
+offset_right = 43.0
+offset_bottom = 54.999695
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer3" unique_id=142206982]
+layout_mode = 2
+texture = ExtResource("2_h0v5w")
+expand_mode = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=964572474]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -76.0
+offset_top = -97.5
+offset_right = 75.625
+offset_bottom = 37.99994
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer2" unique_id=1979876872]
+layout_mode = 2
+texture = ExtResource("3_rm3ws")
+expand_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2033478055]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -129.375
+offset_top = -125.0
+offset_right = 129.37494
+offset_bottom = 125.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_bottom = 29
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=654785107]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/separation = 5
+alignment = 2
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1348648020]
+layout_mode = 2
+size_flags_vertical = 8
+theme = ExtResource("3_h0v5w")
+text = "jogar"
+
+[node name="Button2" type="Button" parent="MarginContainer/VBoxContainer" unique_id=889761321]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = SubResource("Theme_7aafw")
+text = "sair"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=935331042]
+libraries/ = SubResource("AnimationLibrary_smbnr")
+autoplay = &"anim"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Button2" to="." method="_on_button_2_pressed"]
