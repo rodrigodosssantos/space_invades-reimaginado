@@ -3,8 +3,11 @@ extends CharacterBody2D
 const Game = preload("uid://b4r3p3pylg0tf")
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
-const PROJETIO_INIMIGO = preload("uid://dp681m6lnoik0")
+@onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
+@onready var area_2d: Area2D = $Area2D
 @onready var tempo_vida: Timer = $tempoVida
+
+const PROJETIO_INIMIGO = preload("uid://dp681m6lnoik0")
 
 enum Inimigostate{
 	idel,
@@ -43,6 +46,7 @@ func _physics_process(delta: float) -> void:
 func go_to_dead_state():
 	anim.play("explosao")
 	state = Inimigostate.dead
+	Global.score += 1
 	
 
 func go_to_idle_stete():
@@ -72,12 +76,14 @@ func dead_state():
 	pass
 
 func _on_area_2d_area_entered(_area: Area2D) -> void:
+	area_2d.set_deferred("monitoring", false)
+	collision_shape_2d.set_deferred("monitoring", false)
 	go_to_dead_state()
 	
 func _on_animated_sprite_2d_animation_finished() -> void:
 	if anim.animation == "explosao":
 		self.queue_free()
-		Global.score += 1
+		
 
 func _on_tempo_vida_timeout() -> void:
 	queue_free()
